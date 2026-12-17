@@ -21,7 +21,8 @@ class HeliosKwlComponent : public uart::UARTDevice, public PollingComponent {
   static constexpr uint8_t MAINBOARD = 0x11;
 
  public:
-  using Datagram = std::array<uint8_t, 6>;
+  static constexpr size_t DATAGRAM_SIZE = 6;
+  using Datagram = std::array<uint8_t, DATAGRAM_SIZE>;
 
   void setup() override;
   void update() override;

@@ -14,13 +14,20 @@ classifiers = [
 ]
 
 dependencies = [
-    "esphome>=2025.2.2",
+    "esphome>=2026.1.0",
 ]
 
 [dependency-groups]
 dev = [
     "pre-commit>=4.6.0",
     "ruff>=0.15.22",
+]
+
+[tool.uv]
+# Restrict resolution to Linux to avoid an upstream esphome/aioesphomeapi cryptography conflict on Intel macOS
+# that otherwise prevents locking esphome >= 2026.11.2.
+environments = [
+  "sys_platform == 'linux'",
 ]
 
 [tool.ruff]

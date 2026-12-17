@@ -1,5 +1,6 @@
 #include "helios_kwl.h"
 
+#include "esphome/core/helpers.h"
 #include "esphome/core/log.h"
 #include "fan/helios_kwl_fan.h"
 
@@ -348,18 +349,18 @@ optional<uint8_t> HeliosKwlComponent::poll_register(uint8_t address) {
   flush();
 
   // Read
-  if (const auto response = read_array<6>()) {
+  if (const auto response = read_array<DATAGRAM_SIZE>()) {
     const auto& array = *response;
     if (check_crc(array.cbegin(), array.cend())) {
       if (array[1] == MAINBOARD && array[2] == ADDRESS && array[3] == address) {
         return array[4];
       } else {
-        const auto hex = format_hex_pretty(array.data(), array.size());
-        ESP_LOGE(TAG, "Wrong response from mainboard: %s", hex.c_str());
+        char hex[format_hex_pretty_size(DATAGRAM_SIZE)];
+        ESP_LOGE(TAG, "Wrong response from mainboard: %s", format_hex_pretty_to(hex, array));
       }
     } else {
-      const auto hex = format_hex_pretty(array.data(), array.size());
-      ESP_LOGE(TAG, "Bad checksum for response: %s", hex.c_str());
+      char hex[format_hex_pretty_size(DATAGRAM_SIZE)];
+      ESP_LOGE(TAG, "Bad checksum for response: %s", format_hex_pretty_to(hex, array));
     }
   }
   return {};
